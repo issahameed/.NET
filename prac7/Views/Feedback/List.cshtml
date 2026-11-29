@@ -1,0 +1,29 @@
+@model List<Lab_7.Models.Feedback>
+
+@{
+    ViewBag.Title = "List";
+}
+
+<h2>List</h2>
+
+<table border="1">
+    <tr>
+        <th>EnrollmentNumber</th>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Rating</th>
+        <th>Comment</th>
+    </tr>
+    @foreach (var value in Model)
+    {
+        <tr>
+            <td>@value.SEnrollmentNumber</td>
+            <td>@value.SName</td>
+            <td>@value.SSubject</td>
+            <td>@value.SRating Star(s)</td>
+            <td>@value.SComment</td>
+        </tr>
+    }
+</table>
+<br />
+@Html.ActionLink("Back To Home", "Index", "Feedback")

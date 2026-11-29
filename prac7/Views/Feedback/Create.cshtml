@@ -1,0 +1,40 @@
+@model Lab_7.Models.Feedback
+
+@{
+    ViewBag.Title = "Create Feedback";
+}
+
+<h2>Create Feedback</h2>
+
+@using (Html.BeginForm("Create", "Feedback", FormMethod.Post))
+{
+    <table>
+        <tr>
+            <td>@Html.LabelFor(model => model.SEnrollmentNumber, "Enrollment Number")</td>
+            <td>@Html.TextBoxFor(model => model.SEnrollmentNumber, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(model => model.SName, "Student Name")</td>
+            <td>@Html.TextBoxFor(model => model.SName, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(model => model.SSubject, "Subject")</td>
+            <td>@Html.TextBoxFor(model => model.SSubject, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(model => model.SRating, "Rating")</td>
+            <td>@Html.TextBoxFor(model => model.SRating, new { @class = "form-control", type = "number" })</td>
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(model => model.SComment, "Comment")</td>
+            <td>@Html.TextAreaFor(model => model.SComment, new { @class = "form-control" })</td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="Submit Feedback" class="btn btn-primary" />
+            </td>
+        </tr>
+    </table>
+}
+@Html.ActionLink("View Feedbacks", "List", "Feedback")
+@Html.ActionLink("Back To Home", "Index", "Feedback")
